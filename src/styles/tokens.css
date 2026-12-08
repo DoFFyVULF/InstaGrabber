@@ -1,0 +1,155 @@
+/*
+ * InstaGrabber design tokens.
+ *
+ * Identity: a contact sheet on a light table. Warm paper in light mode, a
+ * darkroom in dark mode, and one vermilion accent that only ever marks the
+ * live state of something (active view, selection, progress, focus).
+ *
+ * Every surface is a neutral. Colour belongs to the photographs.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Paper -------------------------------------------------------------- */
+  --bg: #f4f2ed;
+  --surface: #fbfaf7;
+  --raised: #ffffff;
+  --sunken: #ece9e2;
+  --scrim: rgba(23, 22, 19, 0.34);
+
+  /* Ink ---------------------------------------------------------------- */
+  --ink: #171613;
+  --ink-2: #55524b;
+  --ink-3: #5f5b52;
+  --ink-4: #6d685c;
+
+  /* Lines -------------------------------------------------------------- */
+  --line: rgba(23, 22, 19, 0.1);
+  --line-2: rgba(23, 22, 19, 0.16);
+  --line-3: rgba(23, 22, 19, 0.26);
+
+  /* Accent: safelight vermilion ---------------------------------------- */
+  --accent: #b23a16;
+  --accent-hover: #93300f;
+  --accent-soft: rgba(178, 58, 22, 0.09);
+  --accent-line: rgba(178, 58, 22, 0.34);
+  --on-accent: #fff8f5;
+
+  /* Solid control (primary button, active pill) ------------------------ */
+  --solid: #1c1b18;
+  --solid-hover: #000000;
+  --on-solid: #fbfaf7;
+
+  /* Feedback ----------------------------------------------------------- */
+  --danger: #b3261e;
+  --danger-soft: rgba(179, 38, 30, 0.08);
+  --danger-line: rgba(179, 38, 30, 0.28);
+  --success: #2f6b46;
+  --success-soft: rgba(47, 107, 70, 0.09);
+  --warning: #8a5a12;
+  --warning-soft: rgba(138, 90, 18, 0.09);
+  --warning-line: rgba(138, 90, 18, 0.26);
+
+  /* Fills -------------------------------------------------------------- */
+  --fill-1: rgba(23, 22, 19, 0.035);
+  --fill-2: rgba(23, 22, 19, 0.06);
+  --fill-3: rgba(23, 22, 19, 0.1);
+
+  /* Media -------------------------------------------------------------- */
+  --media-bg: #e7e3db;
+  --media-shimmer: rgba(23, 22, 19, 0.06);
+
+  /* Radii -------------------------------------------------------------- */
+  --r-1: 3px;
+  --r-2: 5px;
+  --r-3: 8px;
+  --r-4: 10px;
+  --r-5: 14px;
+  --r-pill: 999px;
+
+  /* Spacing ------------------------------------------------------------ */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+
+  /* Type --------------------------------------------------------------- */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  /* Elevation: two levels only, both shallow ---------------------------- */
+  --shadow-1: 0 1px 2px rgba(23, 22, 19, 0.07), 0 0 0 0.5px rgba(23, 22, 19, 0.06);
+  --shadow-2: 0 12px 32px -12px rgba(23, 22, 19, 0.28),
+    0 0 0 0.5px rgba(23, 22, 19, 0.1);
+  --shadow-media: 0 18px 48px -20px rgba(23, 22, 19, 0.35);
+
+  /* Motion ------------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 120ms;
+  --t-base: 180ms;
+  --t-slow: 260ms;
+
+  /* Chrome ------------------------------------------------------------- */
+  --toolbar-h: 44px;
+  --sidebar-w: 244px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #131211;
+  --surface: #191817;
+  --raised: #211f1d;
+  --sunken: #0d0c0b;
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --ink: #f2efe9;
+  --ink-2: #b6b1a6;
+  --ink-3: #a29d93;
+  --ink-4: #8d887f;
+
+  --line: rgba(242, 239, 233, 0.11);
+  --line-2: rgba(242, 239, 233, 0.18);
+  --line-3: rgba(242, 239, 233, 0.3);
+
+  --accent: #ff6b41;
+  --accent-hover: #ff8259;
+  --accent-soft: rgba(255, 107, 65, 0.14);
+  --accent-line: rgba(255, 107, 65, 0.4);
+  --on-accent: #1a0c06;
+
+  --solid: #f2efe9;
+  --solid-hover: #ffffff;
+  --on-solid: #16150f;
+
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 138, 122, 0.12);
+  --danger-line: rgba(255, 138, 122, 0.32);
+  --success: #7fd6a3;
+  --success-soft: rgba(127, 214, 163, 0.12);
+  --warning: #e8b96a;
+  --warning-soft: rgba(232, 185, 106, 0.12);
+  --warning-line: rgba(232, 185, 106, 0.3);
+
+  --fill-1: rgba(242, 239, 233, 0.04);
+  --fill-2: rgba(242, 239, 233, 0.07);
+  --fill-3: rgba(242, 239, 233, 0.11);
+
+  --media-bg: #1b1a18;
+  --media-shimmer: rgba(242, 239, 233, 0.05);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(0, 0, 0, 0.6);
+  --shadow-2: 0 14px 36px -14px rgba(0, 0, 0, 0.7),
+    0 0 0 0.5px rgba(242, 239, 233, 0.08);
+  --shadow-media: 0 20px 52px -22px rgba(0, 0, 0, 0.8);
+}

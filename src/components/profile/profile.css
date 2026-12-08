@@ -1,0 +1,362 @@
+/* Profile: header, filter bar, contact-sheet grid. */
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px 56px;
+}
+
+/* Header --------------------------------------------------------------- */
+
+.phead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phead__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.phead__avatar {
+  width: 78px;
+  height: 78px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--media-bg);
+}
+
+.phead--skeleton .phead__avatar {
+  border-radius: 50%;
+}
+
+.phead__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.phead__line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.phead__name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.024em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.phead__verified {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.phead__handle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.phead__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line-3);
+}
+
+.phead__bio {
+  max-width: 62ch;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  white-space: pre-wrap;
+}
+
+.phead__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 520;
+  color: var(--accent);
+  width: fit-content;
+}
+
+.phead__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.phead__stats {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 8px 0 0;
+}
+
+.phead__stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.phead__stats dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.phead__stats dt {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.phead__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding-top: 2px;
+}
+
+.phead__notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  border-radius: var(--r-3);
+  border: 1px solid var(--warning-line);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.phead__notice p {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Filter bar ----------------------------------------------------------- */
+
+.profile__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 22px 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile__bar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile__count {
+  font-size: 11.5px;
+  color: var(--ink-4);
+}
+
+/* Grid ----------------------------------------------------------------- */
+
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 4px;
+}
+
+.pgrid__placeholder {
+  aspect-ratio: 1;
+  border-radius: var(--r-2);
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--r-2);
+  overflow: hidden;
+  background: var(--media-bg);
+  animation: tile-in var(--t-slow) var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 12ms);
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.tile__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.tile__media {
+  width: 100%;
+  height: 100%;
+}
+
+.tile__media img {
+  transition:
+    opacity var(--t-slow) var(--ease),
+    transform var(--t-slow) var(--ease);
+}
+
+.tile:hover .tile__media img {
+  transform: scale(1.03);
+}
+
+.tile__open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tile__kind {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--r-1);
+  background: rgba(12, 11, 10, 0.62);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.tile__check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(12, 11, 10, 0.28);
+  color: transparent;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.tile__check[data-on] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.tile__save {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-2);
+  background: rgba(12, 11, 10, 0.62);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(3px);
+  backdrop-filter: blur(6px);
+  transition:
+    opacity var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+
+.tile:hover .tile__save,
+.tile__save:focus-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.tile__save:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.tile[data-selecting] .tile__open {
+  cursor: pointer;
+}
+
+.tile[data-selected] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.profile__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .profile {
+    padding: 20px 18px 44px;
+  }
+
+  .phead__main {
+    flex-wrap: wrap;
+  }
+
+  .phead__avatar {
+    width: 62px;
+    height: 62px;
+  }
+
+  .phead__name {
+    font-size: 18px;
+  }
+
+  .phead__actions {
+    width: 100%;
+    padding-top: 6px;
+  }
+
+  .pgrid {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  }
+
+  .profile__bar {
+    flex-wrap: wrap;
+  }
+}

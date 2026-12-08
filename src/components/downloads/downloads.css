@@ -1,0 +1,310 @@
+/* Downloads: running jobs and the history list. */
+
+.dl {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.dl__section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dl__section-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-4);
+}
+
+.dl__count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+
+.dl__jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Job card ------------------------------------------------------------- */
+
+.job {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 13px;
+  border-radius: var(--r-4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.job__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.job__state {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: var(--r-2);
+  background: var(--fill-2);
+  color: var(--ink-3);
+}
+
+.job__state[data-status="completed"] {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.job__state[data-status="failed"] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.job__state[data-status="running"],
+.job__state[data-status="starting"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.job__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.job__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job__failed {
+  padding: 0 5px;
+  border-radius: var(--r-1);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.job__sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+  font-size: 11px;
+  color: var(--ink-4);
+}
+
+.job__dot {
+  width: 2.5px;
+  height: 2.5px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--line-3);
+}
+
+.job__value {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  flex: none;
+}
+
+.job__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-4);
+}
+
+.job__num {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  max-width: 34ch;
+}
+
+.job__expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-3);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.job__expand:hover {
+  color: var(--accent);
+}
+
+.job__tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 21px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.task__state {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  flex: none;
+  color: var(--ink-4);
+}
+
+.task[data-status="done"] .task__state {
+  color: var(--success);
+}
+
+.task[data-status="failed"] .task__state {
+  color: var(--danger);
+}
+
+.task__queued {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line-3);
+}
+
+.task__name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task__value {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-4);
+  flex: none;
+}
+
+.job__error {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--danger);
+}
+
+/* History -------------------------------------------------------------- */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.history {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.history:last-child {
+  border-bottom: 0;
+}
+
+.history:hover {
+  background: var(--fill-1);
+}
+
+.history__icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--fill-2);
+  color: var(--ink-4);
+}
+
+.history[data-status="completed"] .history__icon {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.history[data-status="failed"] .history__icon {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.history__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.history__title {
+  font-size: 12px;
+  font-weight: 520;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history__path {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  font-size: 11px;
+  color: var(--ink-4);
+}
+
+@media (max-width: 900px) {
+  .history__meta {
+    display: none;
+  }
+}

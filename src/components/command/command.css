@@ -1,0 +1,131 @@
+/* Command palette: one field, grouped actions. */
+
+.cmd {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+}
+
+.cmd__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, calc(100vw - 40px));
+  max-height: min(460px, 70vh);
+  overflow: hidden;
+  border-radius: var(--r-5);
+  border: 1px solid var(--line-2);
+  background: var(--raised);
+  box-shadow: var(--shadow-2);
+}
+
+.cmd__search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  flex: none;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-4);
+}
+
+.cmd__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--ink);
+  caret-color: var(--accent);
+}
+
+.cmd__search input::placeholder {
+  color: var(--ink-4);
+}
+
+.cmd__results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.cmd__group + .cmd__group {
+  margin-top: 6px;
+}
+
+.cmd__group-label {
+  padding: 6px 8px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-4);
+}
+
+.cmd__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: var(--r-2);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.cmd__item svg {
+  flex: none;
+  color: var(--ink-4);
+}
+
+.cmd__item[data-active] {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+
+.cmd__item[data-active] svg {
+  color: var(--accent);
+}
+
+.cmd__item-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmd__empty {
+  padding: 20px 10px;
+  font-size: 12.5px;
+  color: var(--ink-4);
+  text-align: center;
+}
+
+.cmd__foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 32px;
+  flex: none;
+  padding: 0 12px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--ink-4);
+}
+
+.cmd__foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}

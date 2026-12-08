@@ -1,0 +1,486 @@
+/* Application frame: sidebar, workspace bar, view scaffolding. */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* Sidebar --------------------------------------------------------------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  user-select: none;
+}
+
+/* Reserved for the macOS traffic lights; also the window drag handle. */
+.sidebar__chrome {
+  height: var(--toolbar-h);
+  flex: none;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 12px;
+}
+
+.sidebar__brand .logo-mark {
+  color: var(--accent);
+}
+
+.sidebar__name {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 8px;
+}
+
+.navitem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: var(--r-3);
+  font-size: 12.5px;
+  font-weight: 520;
+  color: var(--ink-2);
+  text-align: left;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.navitem:hover {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+
+.navitem[data-active] {
+  background: var(--fill-2);
+  color: var(--ink);
+  font-weight: 560;
+}
+
+.navitem[data-active] .navitem__icon {
+  color: var(--accent);
+}
+
+.navitem__icon {
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.navitem__label {
+  flex: 1;
+  min-width: 0;
+}
+
+.navitem__count {
+  min-width: 18px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
+}
+
+.sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-height: 0;
+  margin-top: 18px;
+  padding: 0 8px;
+}
+
+.sidebar__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-4);
+}
+
+.sidebar__section-action {
+  padding: 0 2px;
+  border-radius: var(--r-1);
+  color: var(--ink-4);
+  font-size: 10.5px;
+  font-weight: 500;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.sidebar__section-action:hover {
+  color: var(--accent);
+}
+
+.sidebar__recents {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px 0 6px;
+  border-radius: var(--r-3);
+  color: var(--ink-2);
+  text-align: left;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.recent-item:hover {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+
+.recent-item__avatar {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.recent-item__glyph {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--fill-2);
+  color: var(--ink-3);
+}
+
+.recent-item__open {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  text-align: left;
+  color: inherit;
+}
+
+.recent-item__remove {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: var(--r-1);
+  color: var(--ink-4);
+  opacity: 0;
+  transition:
+    opacity var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.recent-item:hover .recent-item__remove,
+.recent-item__remove:focus-visible {
+  opacity: 1;
+}
+
+.recent-item__remove:hover {
+  background: var(--fill-3);
+  color: var(--danger);
+}
+
+.sidebar__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--r-3);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  text-align: left;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.sidebar__row:hover {
+  background: var(--fill-2);
+  color: var(--ink-2);
+}
+
+.sidebar__row-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar__row-value {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-4);
+}
+
+.sidebar__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink-4);
+}
+
+.sidebar__row[data-on] .sidebar__dot {
+  background: var(--accent);
+}
+
+.sidebar__meter {
+  width: 34px;
+  height: 3px;
+  flex: none;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--fill-3);
+}
+
+.sidebar__meter span {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--ink-3);
+}
+
+.sidebar__row[data-high] .sidebar__meter span {
+  background: var(--danger);
+}
+
+/* Workspace ------------------------------------------------------------- */
+
+.workspace {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.workspace__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--toolbar-h);
+  flex: none;
+  padding: 0 12px 0 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.workspace__bar button,
+.workspace__bar a,
+.workspace__bar input {
+  -webkit-app-region: no-drag;
+}
+
+.workspace__titles {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+  flex: 1;
+}
+
+.workspace__title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.workspace__sub {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workspace__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 42ch;
+  padding: 0 8px;
+  height: 22px;
+  border-radius: var(--r-2);
+  background: var(--fill-1);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.workspace__status[data-tone="error"] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.workspace__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.workspace__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* View scaffolding ------------------------------------------------------ */
+
+.view {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 24px 28px 56px;
+}
+
+.view--flush {
+  padding: 0 0 32px;
+}
+
+.view__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.view__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.view__title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.view__sub {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.view__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+/* A slim row for view-level actions; the window bar already carries the title. */
+.view__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 26px;
+  margin-bottom: 16px;
+}
+
+/* Divider used between stacked sections. */
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+/* Narrow window: the sidebar gives up its labels before the layout breaks. */
+@media (max-width: 900px) {
+  .app {
+    --sidebar-w: 64px;
+  }
+
+  .sidebar__brand {
+    justify-content: center;
+    padding: 0 0 12px;
+  }
+
+  .sidebar__name,
+  .navitem__label,
+  .navitem__count,
+  .sidebar__section,
+  .sidebar__row-label,
+  .sidebar__row-value,
+  .sidebar__meter {
+    display: none;
+  }
+
+  .navitem {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .sidebar__row {
+    justify-content: center;
+  }
+
+  .workspace__bar {
+    padding-left: 14px;
+  }
+
+  .view {
+    padding: 20px 18px 44px;
+  }
+}

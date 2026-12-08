@@ -1,0 +1,21 @@
+# Rust
+/target
+**/*.rs.bk
+
+# Node
+node_modules
+dist
+dist-ssr
+*.local
+
+# Tauri
+src-tauri/gen/schemas
+
+# Editor / OS
+.DS_Store
+.idea
+.vscode
+*.log
+
+# Local agent memory
+.workbuddy-ai/
